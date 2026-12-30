@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-z2tRJuFm1jYYCmaCw/BbAXF0rfrfn19J4iUUvmZrCxY='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; worker-src 'self'; manifest-src 'self'; connect-src data: blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0d1015"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Планер"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-X2fldFszzQczcQ0HxaIF9XOofCAsVI2MFONi6I2W1es='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; worker-src 'self'; manifest-src 'self'; connect-src data: blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0d1015"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Планер"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}
 </style>
 <title>Планер · локальная копия</title>
 <style>
@@ -2242,11 +2242,79 @@ body.preview .app{display:flex;align-items:center}
  [data-skin=dawn] .horizon-date{border-radius:18px;background:radial-gradient(ellipse,#ffefd977,transparent 75%)}
 }
 
+#briefHome,.brief-all,.brief-recent button{background:var(--panel);border:1px solid var(--line);color:var(--fg);border-radius:18px;padding:8px 12px;font-weight:500}
+#briefHome{font-size:13px;flex:none}
+body.briefing :is(#grid,#briefHome,#cnt,#clock,.home-back,.brand,#hdrtiles){display:none!important}
+body.briefing .top{display:flex;justify-content:flex-end;min-height:0}
+body.briefing .top-actions{margin-left:auto}
+body.briefing .phone .tabbar{display:flex}
+.phone:not(.briefing) #cnt{max-width:47vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phone.grid-mode:not(.briefing) .brand{display:none}
+.phone.grid-mode:not(.briefing) #briefHome{grid-column:2;grid-row:1;justify-self:center}
+#brief{min-height:0;flex:1;overflow:auto;scrollbar-width:none}
+.brief-inner{max-width:860px;margin:auto;padding:0 1px 12px;display:grid;gap:12px}
+#brief button{color:inherit;border:none;text-align:left;background:none;padding:0;min-width:0}
+.brief-heading,.brief-quick,.brief-card,.brief-all{background:var(--panel);border:1px solid var(--line);border-radius:22px}
+.brief-heading{display:flex;align-items:center;justify-content:space-between;min-height:76px}
+#brief .brief-heading button{display:grid;place-items:center;min-width:48px;min-height:46px}
+.brief-heading strong{font:500 30px/1.15 var(--font);letter-spacing:-.04em;text-transform:capitalize}
+.brief-heading span{font-size:15px;font-variant-numeric:tabular-nums}
+.brief-quick{display:grid;grid-template-columns:repeat(4,1fr);padding:6px}
+#brief .brief-quick button{display:grid;justify-items:center;gap:5px;font-size:13px;font-weight:500;padding:8px 0}
+#brief .brief-quick button:first-child{color:var(--accentink);background:var(--accent);border-radius:17px}
+.brief-body{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.brief-card{padding:14px 16px;min-width:0}
+.brief-card h3{font:500 17px/1.3 var(--font);margin:0 0 5px;letter-spacing:-.02em;text-transform:none}
+#brief h3 button,.brief-money span,.brief-list button{display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px}
+#brief .late{color:var(--danger);border-top:1px solid var(--line);padding-top:8px;margin-top:5px}
+.brief-list{height:54px;font-size:14px;color:var(--fg2)}
+.brief-list button{height:27px}
+.brief-list span,.brief-money :is(b,small),#brief .brief-recent button{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.brief-list small,.brief-money small{flex:none;font-size:13px}
+.brief-money{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;min-height:104px}
+.brief-money button{display:flex;flex-direction:column;gap:4px}
+.brief-money b{font:500 20px/1.2 var(--font);max-width:100%}
+.brief-money small{max-width:100%}
+.brief-recent div{display:flex;gap:6px;align-items:center;font-size:13px;min-height:34px}
+#brief .brief-recent button{background:var(--panel2);padding:8px;border-radius:11px}
+#brief .brief-all{text-align:center;background:var(--panel);padding:10px;font-weight:500}
+.brief-local{text-align:center;color:var(--fg);background:var(--panel);border-radius:14px;padding:4px;font-size:12px;justify-self:center}
+[data-skin=dawn] body.phone{background-size:auto 100%}
+[data-skin=dawn] #horizon:not([hidden]){height:86px;min-height:86px!important;padding-block:0}
+[data-skin=dawn] .horizon-date strong{font-size:52px}
+[data-skin=dawn] .horizon-date b{font-size:18px}
+[data-skin=dawn] .horizon-date{height:78px;background:linear-gradient(90deg,#fff4df99,transparent);padding:0 8px;border-radius:14px}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+:root[data-skin=dawn] body :is(.brief-card,.brief-quick,.brief-heading,#grid .tile,.tabbar,#briefHome){
+ background:linear-gradient(125deg,#fffef4bb,#e1f7ff87 75%,#fff9ebaa);
+ border:1px solid #ffffff91;box-shadow:inset 1px 1px #ffffffba,inset -1px -1px #ddffff55,0 7px 22px #0c313e1c;
+ -webkit-backdrop-filter:blur(14px) saturate(125%);backdrop-filter:blur(14px) saturate(125%);
+}
+:root[data-skin=dawn] body:not(.phone) #grid .tile{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(125deg,#fffef4e8,#e1f7ffcc)}
+[data-skin=dawn] .brief-list{color:#123641}
+[data-skin=dawn] #brief .late{color:#7b1924}
+}
+@media(min-width:760px){
+.brief-body{grid-template-columns:1.25fr 1fr}
+.brief-body section:first-child{grid-row:span 2}
+.brief-heading strong{font-size:36px}
+.brief-inner{gap:18px;padding-top:5vh}
+.brief-card{padding:22px}
+.brief-list{height:74px}
+.brief-list button{height:36px;font-size:16px}
+}
+@media(max-height:780px){
+.brief-inner,.brief-body{gap:7px}
+.brief-heading{min-height:60px}
+.brief-card{padding:10px 12px}
+.brief-money{min-height:90px}
+}
+
 </style>
 <div class="app">
   <header class="top">
     <button class="ic home-back" data-act="homeGrid" aria-label="К плиткам" hidden></button>
-    <div class="brand">Планер<time id="clock"></time><span id="cnt" data-act="goCal" title="Перейти в календарь"></span></div>
+    <button id="briefHome" data-act="briefHome">Сегодня</button><div class="brand">Планер<time id="clock"></time><span id="cnt" data-act="goCal" title="Перейти в календарь"></span></div>
     <span class="status" id="status"></span>
     <div class="top-actions">
       <span class="hdr-tiles" id="hdrtiles"></span>
@@ -2257,6 +2325,7 @@ body.preview .app{display:flex;align-items:center}
       <input type="file" id="restore" accept=".json,application/json" hidden>
     </div>
   </header>
+  <div id="brief" data-scroll="brief" hidden></div>
   <div id="horizon" hidden><button class="horizon-date" data-act="calFull" aria-label="Раскрыть календарь">
     <strong></strong><span><b></b><small></small></span>
   </button></div>
@@ -2826,6 +2895,8 @@ function render(){
   const left=entriesOn(t0).filter(e=>!e.done&&!e.overdue&&(e.kind==='task'||e.kind==='sub'||e.kind==='workout')).length;
   const over=overdueList(t0).filter(e=>e.kind==='task'||e.kind==='sub').length;
   $('#cnt').innerHTML=(left?'На сегодня осталось: '+left:over?'На сегодня всё':'На сегодня всё сделано')+(over?`<i class="sep"></i><b class="over">просрочено: ${over}</b>`:'');
+  if(PHONE.matches)$('#cnt').innerHTML=(left?'Дел: '+left:over?'':'Всё сделано')+
+    (over?`<b class="over">${left?' · ':''}Просрочено: ${over}</b>`:'');
   $('#cnt').className=left||over?'':'zero';
   const st=$('#status');
   st.className='status'+(ui.storeErr?' bad':'');
@@ -2839,7 +2910,11 @@ function render(){
   const ov=$('#overlay');
   document.body.classList.toggle('grid-mode',grid);
   $('.home-back').hidden=!grid||!ui.open;
-  if(grid){
+  renderBrief();
+  if(briefing){
+    $('#grid').replaceChildren();ov.hidden=true;ov.replaceChildren();
+    $('#tabbar').innerHTML=phoneTabbar();
+  }else if(grid){
     $('#grid').innerHTML=ui.open?tileShell(tileById(ui.open),'f'):homeTiles();
     $('#tabbar').replaceChildren();ov.hidden=true;ov.replaceChildren();
   }else if(ph){
@@ -2904,6 +2979,91 @@ function taskClock(m,t={}){
     <div class="hours">${Array.from({length:20},(_,i)=>{const h=pad(i+4)+':00';return '<button type="button" class="btn" data-act="quickTime" data-hour="'+h+'" aria-pressed="'+(h===(m.pickEnd?end:start))+'">'+h+'</button>'}).join('')}</div>
     <button type="button" class="btn" data-act="pickEnd" aria-label="Время окончания" title="Время окончания" aria-pressed="${!!m.pickEnd}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V4A16 16 0 0 1 20 20Z"/></svg></button></div>`};
 }
+let briefing=!new URLSearchParams(location.search).has('vid'),briefDate='',lastBrief='',lastSection='';
+function recentSections(id){
+  const key=DESIGN_STORE+'recent';
+  try{
+    const saved=JSON.parse(localStorage.getItem(key)||'[]');
+    const items=Array.isArray(saved)?saved.filter(k=>typeof k==='string'&&tileById(k)&&k!==id).slice(0,3):[];
+    if(id&&tileById(id))localStorage.setItem(key,JSON.stringify([id,...items].slice(0,3)));
+    return items;
+  }catch{return []}
+}
+function briefPanel(){
+  const now=today(),date=briefDate||now;
+  const hidden=id=>blurOn('t:'+id)||Object.entries(S.prefs.find(p=>p.id==='blur')?.m||{}).some(([k,v])=>v&&k.startsWith('s:'+id+':'));
+  const privateDay=['day','dela','spend','docs','subs','goals'].some(hidden);
+  const icon=id=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TABIC[id]||TABIC.day}</svg>`;
+  const jump=(id,label,d='')=>`<button data-act="briefGo" data-id="${esc(id)}" data-date="${esc(d)}">${label}</button>`;
+  const entries=privateDay?[]:entriesOn(date).filter(a=>!a.done&&a.kind!=='sub');
+  const late=entries.filter(a=>a.overdue).sort(byTime);
+  const soon=entries.filter(a=>!a.overdue).sort(byTime);
+  const next=S.tasks.filter(t=>!t.done&&!t.hidden&&t.date>date).sort((a,b)=>a.date.localeCompare(b.date)||byTime(a,b));
+  const agenda=(items,missing)=>privateDay?'Скрыто':items.length?items.slice(0,2).map(a=>jump('day',
+    `<span>${esc(a.title)}</span><small>${esc(a.date!==date?fmtLong(a.date):a.time||'Весь день')}</small>`,a.date)).join(''):missing;
+  const spent=S.shop.filter(a=>a.done&&a.doneDate===date).reduce((n,a)=>n+(num(a.price)||0),0);
+  const due=S.subs.map(a=>{
+    let m=ymOf(date);
+    if(subDate(a,m)<date||subPaid(a,m))m=ymAdd(m,1);
+    return {a,d:subDate(a,m),paid:subPaid(a,m)};
+  }).filter(r=>!r.paid).sort((a,b)=>a.d.localeCompare(b.d))[0];
+  const recent=recentSections();
+  return `<div class="brief-inner">
+    <div class="brief-heading"><button data-act="briefShift" data-d="-1" aria-label="Предыдущий день">${ic('l',17)}</button>
+    <button data-act="briefShift" data-d="0"><strong>${date===now?'Сегодня':esc(fullWeekday.format(pdate(date)))}</strong><span>${fmtLong(date)} · ${pdate(date).getFullYear()}</span></button>
+    <button data-act="briefShift" data-d="1" aria-label="Следующий день">${ic('r',17)}</button></div>
+    <div class="brief-quick">${[['taskNew','dela','Задача'],['briefSpend','spend','Расход'],['noteNew','notes','Заметка'],['briefEvent','day','Событие']].map(([act,id,label])=>`<button data-act="${act}" data-date="${date}">${icon(id)}${label}</button>`).join('')}</div>
+    <div class="brief-body">
+    <section class="brief-card"><h3>${jump('day','Ближайшие дела '+ic('r'),date)}</h3>
+      <div class="brief-list">${agenda([...soon,...next],'Нет запланированных дел')}</div>
+      <h3 class="late">${jump('day','Просрочено'+(privateDay?'':' · '+late.length),date)}</h3>
+      <div class="brief-list">${agenda(late,'Всё вовремя')}</div></section>
+    <section class="brief-card brief-money">
+      ${jump('spend',`<span>Траты за день ${ic('r')}</span><b>${hidden('spend')?'Скрыто':esc(rub(spent))}</b>`)}
+      ${jump('subs',`<span>Подписки ${ic('r')}</span><b>${hidden('subs')||hidden('spend')?'Скрыто':due?esc(rub(due.a.amount)):'Нет оплат'}</b><small>${due&&!hidden('subs')&&!hidden('spend')?fmtLong(due.d)+' · '+esc(due.a.name):''}</small>`)}
+    </section>
+    <section class="brief-card brief-recent"><h3>Недавние разделы</h3><div>${recent.length?recent.map(id=>jump(id,esc(TABLBL[id]||tileById(id).title))).join(''):'Здесь появятся открытые разделы'}</div></section>
+    </div><button class="brief-all" data-act="briefExit">${PHONE.matches&&!gridMode()?'Календарь':'Все разделы'} ${ic('r')}</button>
+    <small class="brief-local">Тестовая копия · данные только на устройстве</small></div>`;
+}
+acts.briefHome=()=>{
+  briefing=true;ui.open=null;briefDate='';ui.more=false;ui.calFull=false;ui.hc={};scheduleRender();
+};
+acts.briefExit=()=>{briefing=false;ui.open=null;ui.more=false;scheduleRender()};
+acts.briefGo=el=>{
+  const {id,date}=el.dataset;
+  if(id==='day'){
+    ui.selDay=date||today();ui.month=ymOf(ui.selDay);ui.wkOff=0;ui.wkFor=ui.selDay;ui.calFull=false;
+  }
+  acts.open(el);
+};
+acts.briefShift=el=>{
+  const n=Number(el.dataset.d);
+  briefDate=n?addDays(briefDate||today(),n):'';
+  scheduleRender();
+};
+acts.briefSpend=el=>{acts.spendNew(el);ui.modal.paidOn=el.dataset.date};
+acts.briefEvent=el=>{
+  ui.drafts['tn-time']='12:00';
+  openModal({type:'taskNew',date:el.dataset.date,event:true});
+};
+function renderBrief(){
+  if(ui.open)briefing=false;
+  if(ui.open!==lastSection){
+    lastSection=ui.open;
+    if(lastSection)recentSections(lastSection);
+  }
+  const root=$('#brief');
+  document.body.classList.toggle('briefing',briefing);
+  root.hidden=!briefing;
+  if(!briefing){root.replaceChildren();return}
+  root.innerHTML=briefPanel();
+  const d=briefDate||today();
+  if(d!==lastBrief&&matchMedia('(prefers-reduced-motion:no-preference)').matches)
+    $('.brief-heading button:nth-child(2)').animate([{translate:'0 7px',opacity:.25},{translate:'0 0',opacity:1}],210);
+  lastBrief=d;
+}
+
 acts.clockSteps=()=>{ui.modal.stepsOpen=!ui.modal.stepsOpen;scheduleRender()};
 acts.pickEnd=()=>{
   const m=ui.modal;
@@ -3010,7 +3170,7 @@ function editorMarkup(m,html){
   if(!stagedModes.has(m.type)&&!formModes.has(m.type))return html;
   const root=document.createElement('template');root.innerHTML=html;
   const box=root.content,heading=box.querySelector('h3');
-  const title=heading?.textContent||'Новая задача';
+  const title=m.event?'Новое событие':m.paidOn?'Расход · '+fmtLong(m.paidOn):heading?.textContent||'Новая задача';
   const form=box.querySelector('form[data-submit]:not([data-submit=recipeIngredient])');
   const save=box.querySelector('.editor-done,[data-act=addTask]')||
     form?.querySelector('button.primary:not([type=button])')||form?.querySelector('button[type=submit]');
@@ -3204,7 +3364,7 @@ function tpSaved(id){
   const m=/^tk-(.+)-sch-time$/.exec(id);if(m&&typeof saveSched==='function')saveSched(m[1])}
 acts.tpClear=()=>{ui.drafts[ui.tpick.id]='';tpSaved(ui.tpick.id);ui.tpick=null;scheduleRender()};
 acts.tpBack=()=>{ui.tpick=null;scheduleRender()};
-acts.goCal=()=>{ui.selDay=today();ui.month=ymOf(today());ui.hc={};ui.open=PHONE.matches||gridMode()?'day':null;scheduleRender()};
+acts.goCal=()=>{briefing=false;ui.selDay=today();ui.month=ymOf(today());ui.hc={};ui.open=PHONE.matches||gridMode()?'day':null;scheduleRender()};
 acts.tab=el=>{ui.more=false;ui.hc={};ui.sub[el.dataset.id]=null;ui.open=el.dataset.id;scheduleRender()};
 acts.rowMore=el=>{const was=!!ui.rowOpen[el.dataset.id];ui.rowOpen=was?{}:{[el.dataset.id]:true};scheduleRender()};
 acts.calFull=()=>{
@@ -4105,7 +4265,7 @@ MODALS.taskNew=m=>{
   const clock=taskClock(m);
   const steps=m.steps||[0];
   return `<form aria-label="Новая задача" id="${fid}" data-submit="addTask" style="display:flex;flex-direction:column;gap:12px">
-    <div class="task-heading">${clock.time}${fld(fid,'title',{ph:'Новая задача',attrs:'aria-label="Новая задача"',req:1,af:1})}${sphereField(sphereSel(fid,''))}</div>
+    <div class="task-heading">${clock.time}${fld(fid,'title',{ph:m.event?'Название события':'Новая задача',attrs:'aria-label="Название"',req:1,af:1})}${sphereField(sphereSel(fid,''))}</div>
     <div class="draft-steps" ${m.stepsOpen?'':'hidden'}>${steps.map((id,i)=>`<div>
       ${fld(fid,'sub'+id,{ph:'Подзадача '+(i+1),attrs:'enterkeyhint="next" aria-label="Подзадача '+(i+1)+'"'})}
       <button type="button" class="ic" data-act="draftStep" data-index="${i}" aria-label="${i===steps.length-1?'Добавить подзадачу':'Удалить подзадачу'}">${i===steps.length-1?'+':'×'}</button>
@@ -4131,6 +4291,7 @@ acts.addTask=el=>{
 forms.addTask=(f,fd)=>{
   const title=(fd.title||'').trim();if(!title)return;
   if(!fd.date){toast('Нужна дата',1);return}
+  if(ui.modal.event&&!fd.time)return toast('Выбери время события',1);
   const repeat=readRepeat(fd);if(repeat===false)return;
   store.put('tasks',{id:uid(),created:Date.now(),title,repeat,date:fd.date,time:fd.time||'',endTime:fd.time&&ui.modal.endTime>fd.time?ui.modal.endTime:'',...taskPlacement(fd.sphere),imp:false,place:(fd.place||'').trim(),contact:(fd.contact||'').trim(),subs:[...f.querySelectorAll('.draft-steps input')].map(el=>el.value.trim()).filter(Boolean).map(t=>({id:uid(),t,done:false})),done:false});
   // For a backdated open task, show it in today's overdue list immediately.
@@ -5526,11 +5687,13 @@ MODALS.spendNew=()=>{
 };
 forms.addShop=(f,fd)=>{
   const title=(fd.title||'').trim();if(!title)return;
+  if(ui.modal.paidOn&&!(num(fd.price)>0))return toast('Укажи сумму расхода',1);
   const cat=resolveCat('cats',fd);if(!cat)return;
   const sphere=null;
   const id=uid();
   store.put('shop',{id,title,url:fd.url||'',price:num(fd.price),cat,sphere,done:false});
   syncShopTask(id);
+  if(ui.modal.paidOn)setShopDone(id,true,false,ui.modal.paidOn);
   clearDrafts('sn-');closeModal();
 };
 acts.shopImp=el=>store.upd('shop',el.dataset.id,n=>{n.imp=!n.imp});
@@ -7007,7 +7170,7 @@ function renderHeaderTiles(){
   const el=$('#hdrtiles');if(!el)return;
   el.innerHTML=layoutSlots().slice(7).map(id=>{const t=tileById(id);return t?`<button class="btn sm htile" data-act="open" data-id="${id}">${esc(t.title)}</button>`:''}).join('');
 }
-acts.toggleHome=()=>{
+acts.toggleHome=()=>{briefing=false;
   store.put('prefs',{id:'homeGrid',enabled:!gridMode()});
   ui.open=null;ui.swapSel=null;closeModal();
 };

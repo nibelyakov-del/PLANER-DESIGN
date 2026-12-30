@@ -2,7 +2,7 @@
 const scope=self.registration.scope;
 if(new URL(scope).pathname!=='/PLANER-DESIGN/')throw Error('wrong scope');
 const prefix='planer-design-shell:'+scope+'v';
-const version=2, name=prefix+version;
+const version=3, name=prefix+version;
 const files=['index.html','manifest.webmanifest','icon.png','dawn.webp'].map(path=>new URL(path,scope).href);
 
 async function prepare(){
