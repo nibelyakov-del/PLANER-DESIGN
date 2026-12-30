@@ -2187,6 +2187,14 @@ body.grid-mode #grid{position:relative;display:block;min-height:0;overflow:hidde
 [data-skin=dawn] .top{color:var(--fg)}
 @media(max-height:670px){[data-skin=dawn] #horizon{min-height:82px}[data-skin=dawn] body.phone{background-size:auto 70%;background-color:#134957}}
 
+[data-skin=dawn] :is(.tile,.tabbar,.modal){border:1px solid #ffffffbd;box-shadow:0 8px 24px #0c303b24,inset 0 1px #fff9;border-radius:22px}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+[data-skin=dawn] :is(.tile,.tabbar,.modal){background:linear-gradient(150deg,#fffdf7f5,#eff9f9dc);-webkit-backdrop-filter:blur(24px) saturate(125%);backdrop-filter:blur(24px) saturate(125%)}
+[data-skin=dawn] :is(.tile-h,.tile-b,.daytile,.calbox,.daybox){background-color:transparent}}
+:root[data-skin=dawn] .tile-h button.tile-add{background:#953816!important;color:white!important;border-radius:14px;box-shadow:0 3px 8px #8c43122e}
+[data-skin=dawn] .phone .tabbar{margin-top:6px}
+[data-skin=dawn] .phone .tab.on{background:#fff9;border-radius:16px}
+
 </style>
 <div class="app">
   <header class="top">
