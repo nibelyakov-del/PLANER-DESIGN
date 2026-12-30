@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5GllGATYDREHfP6gZWNakGiZe+Wbifq73Vilc2k2488='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; worker-src 'self'; manifest-src 'self'; connect-src data: blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0d1015"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Планер"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-z2tRJuFm1jYYCmaCw/BbAXF0rfrfn19J4iUUvmZrCxY='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; worker-src 'self'; manifest-src 'self'; connect-src data: blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0d1015"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Планер"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}
 </style>
 <title>Планер · локальная копия</title>
 <style>
@@ -2189,7 +2189,7 @@ body.grid-mode #grid{position:relative;display:block;min-height:0;overflow:hidde
 
 [data-skin=dawn] :is(.tile,.tabbar,.modal){border:1px solid #ffffffbd;box-shadow:0 8px 24px #0c303b24,inset 0 1px #fff9;border-radius:22px}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-[data-skin=dawn] :is(.tile,.tabbar,.modal){background:linear-gradient(150deg,#fffdf7f5,#eff9f9dc);-webkit-backdrop-filter:blur(24px) saturate(125%);backdrop-filter:blur(24px) saturate(125%)}
+[data-skin=dawn] :is(.tile,.tabbar,.modal){background:linear-gradient(150deg,#fffdf7f5,#eff9f9dc);-webkit-backdrop-filter:blur(12px) saturate(115%);backdrop-filter:blur(12px) saturate(115%)}
 [data-skin=dawn] :is(.tile-h,.tile-b,.daytile,.calbox,.daybox){background-color:transparent}}
 :root[data-skin=dawn] .tile-h button.tile-add{background:#953816!important;color:white!important;border-radius:14px;box-shadow:0 3px 8px #8c43122e}
 [data-skin=dawn] .phone .tabbar{margin-top:6px}
@@ -2197,7 +2197,7 @@ body.grid-mode #grid{position:relative;display:block;min-height:0;overflow:hidde
 
 [data-skin=dawn] body{background-image:linear-gradient(180deg,#fff7e4aa,transparent 24%),radial-gradient(ellipse at 65% 22%,#fff6bd57,transparent 24%),url('./dawn.webp')}
 [data-skin=dawn] #cnt.zero{background:#fffaf0ab;color:#213f48;border-color:#ffffff75}
-:root[data-skin=dawn] body .tile .tile-h button.tile-add:not(.danger){background:linear-gradient(150deg,#ad441b,#842a12)!important;color:white!important;border-color:#933817!important}
+:root[data-skin=dawn] body :is(#grid,#overlay) .tile .tile-h button.tile-add:not(.danger){background:linear-gradient(150deg,#ad441b,#842a12)!important;color:white!important;border-color:#933817!important}
 [data-skin=dawn] .phone .wk.sel{box-shadow:0 2px 12px #c7774833}
 [data-skin=dawn] .horizon-date{text-shadow:0 1px 10px #ffedcce6}
 
@@ -2224,6 +2224,23 @@ body.preview .app{display:flex;align-items:center}
 #sample.retry{padding:8px;font-size:14px}
 #sample.retry button{font-size:14px;padding:9px}
 [data-skin=dawn] .daylist .empty{text-align:center}
+
+[data-skin=dawn] .phone .tile[data-tile=day] .tile-h{padding:8px 12px}[data-skin=dawn] .phone .tile-h button.tile-add{min-height:48px}
+
+[data-skin=dawn] .phone .daytile .wk.sel{background:#fff9ee;color:#77280b;border:2px solid #923612!important}[data-skin=dawn] .phone .daytile .wk{box-shadow:none}
+
+[data-skin=dawn] .phone .tabbar .tab{color:#284651}[data-skin=dawn] .phone .tabbar .tab.on{color:#862c0c;background:#fffaf0}
+
+@media(max-height:760px){[data-skin=dawn] #horizon{min-height:clamp(84px,calc(100svh - 548px),190px)}[data-skin=dawn] .horizon-date strong{font-size:56px}[data-skin=dawn] .horizon-date b{font-size:18px}}[data-skin=dawn] .horizon-date small{color:#142f38}[data-skin=dawn] .phone:has(.daylist .task-line) #horizon{min-height:96px}
+
+/* Do not composite nine separate blur layers on the dashboard. */
+[data-skin=dawn] body:not(.phone) #grid .tile{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(145deg,#fffef9fa,#edf5f5ed)}
+[data-skin=dawn] .top-actions,[data-skin=dawn] .hdr-tiles{min-width:0;flex-wrap:wrap}
+@media(max-width:700px){
+ [data-skin=dawn] .top :is(.hdr-tiles,.top-actions .btn,.status){display:none}
+ [data-skin=dawn] .top-actions{margin-left:auto}
+ [data-skin=dawn] .horizon-date{border-radius:18px;background:radial-gradient(ellipse,#ffefd977,transparent 75%)}
+}
 
 </style>
 <div class="app">
@@ -8598,7 +8615,7 @@ const maintenance=(()=>{
     sample.onclick=()=>{
       document.body.classList.remove('preview');sample.remove();
       history.replaceState(null,'',location.pathname);render();
-      acts.taskNew({});scheduleRender();
+      acts.taskNew(sample);scheduleRender();
     };
   }else{
     sample.className='retry';
