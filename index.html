@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VXk7FOfsomd/ZeXQvKzS9e5UaGVYXzdoEr2YHN9OQlU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; worker-src 'self'; manifest-src 'self'; connect-src data: blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0d1015"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Планер"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yG7o8RO9kUs8FS3Hib8FFc0k3+Howy3qHu2PVa+B7xs='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; worker-src 'self'; manifest-src 'self'; connect-src data: blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0d1015"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Планер"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}
 </style>
 <title>Планер · локальная копия</title>
 <style>
@@ -2141,6 +2141,27 @@ body.grid-mode #grid{position:relative;display:block;min-height:0;overflow:hidde
 }
 :root[data-skin] [data-tile=spend] .subwrap>.subhead{background:none;border-bottom:0}
 [data-tile=spend] .subwrap[data-finish]:not(.sched-detail)>.subhead::before{content:none}
+/* Рассвет · calendar hierarchy */
+:root[data-skin=dawn]{
+ color-scheme:light;--bg:#eef3f5;--panel:#fffefa;--panel2:#f2f4f4;--line:#c7d2d3;--line2:#dce2df;
+ --fg:#112e39;--fg2:#354f59;--fg3:#4e646c;--accent:#953816;--accentink:white;--acc-rgb:149,56,22;
+ --danger:#a32738;--ok:#12634a;--r:16px;--hov:#1855610c;--scrim:#102f4259
+}
+#horizon{flex:none;min-height:104px;padding:4px 8px}
+.horizon-date{display:flex;align-items:center;gap:16px;background:none;border:0;padding:0;text-align:left}
+.horizon-date strong{font:500 80px/1 var(--font);letter-spacing:-.055em}
+.horizon-date b{display:block;font-size:22px;font-weight:500}
+.horizon-date b:first-letter{text-transform:uppercase}
+.horizon-date small{display:block;color:var(--fg2);font-size:16px}
+[data-skin=dawn] .phone .tile[data-tile=day] .tile-head-info{display:none}
+:root[data-skin=dawn] .tile-h button.tile-add,:root[data-skin=dawn] button.btn.primary:not(.danger){
+ color:white!important;background:var(--accent)!important;border-color:transparent!important}
+[data-skin=dawn] .phone .tile[data-tile=day] .tile-add{width:auto;display:flex;align-items:center;gap:4px;padding-inline:12px}
+[data-skin=dawn] .phone .tile[data-tile=day] .tile-add:after{content:'Задача';font:500 15px var(--font)}
+[data-skin=dawn] .tile .tile-h h2{text-transform:none;letter-spacing:-.02em;color:var(--fg);font-size:17px}
+[data-skin=dawn] .tile-head-info{background:none;border:none;text-align:left;place-items:center start;padding:0}
+[data-skin=dawn] .tile-head-info:empty{display:none}
+
 </style>
 <div class="app">
   <header class="top">
@@ -2156,6 +2177,9 @@ body.grid-mode #grid{position:relative;display:block;min-height:0;overflow:hidde
       <input type="file" id="restore" accept=".json,application/json" hidden>
     </div>
   </header>
+  <div id="horizon" hidden><button class="horizon-date" data-act="calFull" aria-label="Раскрыть календарь">
+    <strong></strong><span><b></b><small></small></span>
+  </button></div>
   <main class="grid" id="grid"></main>
   <nav class="tabbar" id="tabbar" data-scroll="tabbar"></nav>
 </div>
@@ -2749,6 +2773,14 @@ function render(){
     ov.innerHTML=ui.open?`<div class="backdrop" data-act="close"></div>${tileShell(tileById(ui.open),'f')}`:'';
   }
   renderHeaderTiles();
+  const hero=$('#horizon');
+  hero.hidden=curSkin()!=='dawn'||grid||ui.open!=='day'||!ph||ui.calFull;
+  if(!hero.hidden){
+    const date=pdate(ui.selDay||t0);
+    hero.querySelector('strong').textContent=date.getDate();
+    hero.querySelector('b').textContent=fullWeekday.format(date);
+    hero.querySelector('small').textContent=date.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}).replace(/^\d+ /,'').replace(/ г\.$/,'');
+  }
   if(grid){
     const count=$('#cnt'),available=count.parentElement.clientWidth;
     count.style.fontSize='';
@@ -3715,6 +3747,7 @@ function habitPlate(date){
 function dayPanel(sel,t){
   const isToday=sel===t,past=sel<t;
   let h=`<div class="dayhead"><div class="dayh">${isToday?'Сегодня, ':''}${fmtLong(sel)}<small>${WDS[pdate(sel).getDay()]}</small></div></div>`;
+  if(curSkin()==='dawn'&&PHONE.matches&&!ui.calFull)h='';
   const DV='<div class="divl"></div>';
   const top=[];
   const sr=schedRows(sel);if(sr)top.push(sr);
@@ -3866,6 +3899,7 @@ function dateBtn(sel){
   const day=fullWeekday.format(pdate(sel));
   const weekday=day[0].toUpperCase()+day.slice(1);
   const date=fmtDMY(sel);
+  if(curSkin()==='dawn')return `<button class="datebtn" data-act="calFull" aria-label="Весь месяц, ${date}">${monthTitle(ymOf(sel))}<span class="date-chevron" aria-hidden="true">${ic('r',14)}</span></button>`;
   return `<button class="datebtn" data-act="calFull" aria-label="Показать весь календарь: ${weekday}, ${date}" aria-expanded="${ui.calFull}">
     <span class="calendar-date-label" data-weekday="${weekday}" data-date="${date}">${weekday}, ${date}</span><span class="date-chevron" aria-hidden="true">${ic('r',12,2.5)}</span></button>`;
 }
@@ -6899,6 +6933,7 @@ function slotCell(i,id){
   return `<button class="slot${ui.swapSel===i?' sel':''}" draggable="true" data-act="slotPick" data-i="${i}" data-slot="${i}">${esc(t?t.title:id)}</button>`;
 }
 const SKINS=[
+  {id:'dawn',name:'Рассвет',desc:'тёплый свет над горным озером',bg:'#d5e4e9',p:'#fffcf5',a:'#984117'},
   {id:'dark',name:'Тёмный',desc:'как сейчас: графит и золото',bg:'#0d1015',p:'#141922',a:'#e2b552'},
   {id:'cloud',name:'Облако',desc:'светлый, плавные мягкие переходы цветов',bg:'linear-gradient(135deg,#e6dafb,#fbe0ea 50%,#d8ebfb)',p:'rgba(255,255,255,.7)',a:'#8b6cf0'},
   {id:'apple',name:'Яблоко',desc:'в стиле Apple: светлый, матовое стекло, синий акцент',bg:'#f2f2f7',p:'#ffffff',a:'#007aff'},
@@ -6909,7 +6944,7 @@ const SKINS=[
   {id:'reef',name:'Риф',desc:'морская глубина, коралл и округлые формы',bg:'#06262e',p:'#12434b',a:'#ffac8f'},
   {id:'iris',name:'Ирис',desc:'лимонная бумага, фиолетовые чернила и строгие линии',bg:'#f4f4de',p:'#e5e9ae',a:'#50248d'}
 ];
-const curSkin=()=>{const p=S.prefs.find(x=>x.id==='theme');const v=p&&p.v;return SKINS.some(k=>k.id===v)?v:'dark'};
+const curSkin=()=>{const p=S.prefs.find(x=>x.id==='theme');const v=p&&p.v;return SKINS.some(k=>k.id===v)?v:'dawn'};
 function applySkin(){const v=curSkin();if(document.documentElement.dataset.skin!==v)document.documentElement.dataset.skin=v}
 const HOUR_EXAMPLES=[['Подъём',8,'#e8b04a'],['Работа',13,'#6aa3f0'],['Чтение',22,'#a58bf0']];
 function firstHourSettings(back){
