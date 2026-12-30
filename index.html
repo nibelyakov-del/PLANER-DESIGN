@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tK6x8hzZQRxLa6zjqEYduCAZ4stm/LKxNVf0V5BbUJE='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; worker-src 'self'; manifest-src 'self'; connect-src data: blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0d1015"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Планер"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5GllGATYDREHfP6gZWNakGiZe+Wbifq73Vilc2k2488='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; worker-src 'self'; manifest-src 'self'; connect-src data: blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0d1015"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Планер"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}
 </style>
 <title>Планер · локальная копия</title>
 <style>
@@ -2214,6 +2214,17 @@ body.grid-mode #grid{position:relative;display:block;min-height:0;overflow:hidde
 [data-skin=dawn] .modal{animation:arrive .17s ease-out}}
 @media(prefers-reduced-motion:reduce){[data-skin=dawn] *{transition:none!important;animation:none!important}}
 
+#sample{padding:24px;border-radius:22px;background:var(--panel);color:var(--fg);text-align:center;max-width:460px;margin:auto;width:100%;font-size:17px}
+#sample button{border:0;background:var(--accent);color:var(--accentink);padding:14px;border-radius:16px;font:500 16px var(--font)}
+#sample i{display:block;height:24px;margin:16px 0;border-radius:12px;background:var(--line);animation:pulse 1s alternate infinite}
+#sample i:first-child{width:45%;height:64px}
+@keyframes pulse{to{opacity:.35}}
+body.preview :is(.top,#grid,#tabbar,#horizon){display:none!important}
+body.preview .app{display:flex;align-items:center}
+#sample.retry{padding:8px;font-size:14px}
+#sample.retry button{font-size:14px;padding:9px}
+[data-skin=dawn] .daylist .empty{text-align:center}
+
 </style>
 <div class="app">
   <header class="top">
@@ -3855,7 +3866,7 @@ function dayPanel(sel,t){
   h+=`<div class="overbox">${overHtml}</div><div class="daylist">`;
   if(topAll.length&&groups.length)h+=DV;
   h+=groups.join(DV);
-  if(!topAll.length&&!groups.length)h+=past?'<div class="empty">В этот день записей нет.</div>':`<div class="empty"><b>На этот день пусто.</b><br>Нажми «+» в шапке, чтобы добавить задачу.</div>`;
+  if(!topAll.length&&!groups.length)h+=past?'<div class="empty">В этот день записей нет.</div>':`<div class="empty"><b>День свободен</b><br>Нажми «+», чтобы добавить задачу.</div>`;
   h+='</div>';
   return h;
 }
@@ -8577,6 +8588,31 @@ const maintenance=(()=>{
   store.init();
   void planerOffline.prepare();
   initCaps();
+  const view=new URLSearchParams(location.search).get('vid');
+  const sample=document.createElement('div');
+  sample.id='sample';sample.setAttribute('role','status');
+  $('#grid').before(sample);
+  if(view==='zagruzka'||view==='pusto'){
+    document.body.classList.add('preview');
+    sample.innerHTML=view==='zagruzka'?'<i></i><i></i><i></i>Открываем планер…':'<p>Пока нет задач</p><button>Добавить задачу</button>';
+    sample.onclick=()=>{
+      document.body.classList.remove('preview');sample.remove();
+      history.replaceState(null,'',location.pathname);render();
+      acts.taskNew({});scheduleRender();
+    };
+  }else{
+    sample.className='retry';
+    const status=()=>{
+      sample.hidden=navigator.onLine&&view!=='net';
+      sample.innerHTML='Без сети · данные на устройстве <button>Попробовать снова</button>';
+    };
+    sample.onclick=()=>{
+      if(navigator.onLine){history.replaceState(null,'',location.pathname);location.reload()}
+      else sample.querySelector('button').textContent='Сети пока нет';
+    };
+    status();addEventListener('online',status);addEventListener('offline',status);
+  }
+
   // смена суток при открытой странице
   let day=today();
   setInterval(()=>{if(today()!==day){day=today();scheduleRender()}},30000);
