@@ -1,21 +1,21 @@
-// Increment for a new shell. Only these three public, anonymous GETs may enter Cache Storage.
+// Increment for a new shell. Only these four public, anonymous GETs may enter Cache Storage.
 const scope=self.registration.scope;
 if(new URL(scope).pathname!=='/PLANER-DESIGN/')throw Error('wrong scope');
 const prefix='planer-design-shell:'+scope+'v';
-const version=1, name=prefix+version;
-const files=['index.html','manifest.webmanifest','icon.png'].map(path=>new URL(path,scope).href);
+const version=2, name=prefix+version;
+const files=['index.html','manifest.webmanifest','icon.png','dawn.webp'].map(path=>new URL(path,scope).href);
 
 async function prepare(){
   const responses=await Promise.all(files.map(async(url,i)=>{
     const r=await fetch(url,{cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
     const type=r.headers.get('Content-Type')||'';
-    if(r.status!==200||r.url!==url||![/^text\/html/i,/json|manifest/i,/^image\/png/i][i].test(type))throw Error('shell');
+    if(r.status!==200||r.url!==url||![/^text\/html/i,/json|manifest/i,/^image\/png/i,/webp/i][i].test(type))throw Error('shell');
     if(i===0&&!(await r.clone().text()).includes('planerOffline'))throw Error('invalid shell');
     return r;
   }));
   const cache=await caches.open(name);
   // Publish HTML last. A failed refresh leaves the previous entry point usable.
-  for(const i of [2,1,0])await cache.put(files[i],responses[i]);
+  for(const i of [3,2,1,0])await cache.put(files[i],responses[i]);
 }
 self.addEventListener('install',e=>e.waitUntil(prepare().then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
