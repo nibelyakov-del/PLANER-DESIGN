@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lmV8MiBuxJURGw69RVUdiehKhMdIiFEgNd7DMDLlp2A='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; worker-src 'self'; manifest-src 'self'; connect-src data: blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0d1015"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Планер"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tK6x8hzZQRxLa6zjqEYduCAZ4stm/LKxNVf0V5BbUJE='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; worker-src 'self'; manifest-src 'self'; connect-src data: blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0d1015"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Планер"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}
 </style>
 <title>Планер · локальная копия</title>
 <style>
@@ -2204,6 +2204,16 @@ body.grid-mode #grid{position:relative;display:block;min-height:0;overflow:hidde
 [data-skin=dawn] .tile-h button svg{width:18px;height:18px}
 [data-skin=dawn] .tabbar svg{stroke-width:1.75}
 
+@media(prefers-reduced-motion:no-preference){
+[data-skin=dawn] button{transition:scale .16s ease,background-color .2s}
+[data-skin=dawn] button:active{scale:.96}
+[data-skin=dawn] .app{animation:arrive .22s ease-out}
+[data-skin=dawn] #grid{animation:arrive .28s .08s backwards}
+@keyframes arrive{from{opacity:.3;translate:0 5px}}
+[data-skin=dawn] body.mo{background-color:#f4d5ad}
+[data-skin=dawn] .modal{animation:arrive .17s ease-out}}
+@media(prefers-reduced-motion:reduce){[data-skin=dawn] *{transition:none!important;animation:none!important}}
+
 </style>
 <div class="app">
   <header class="top">
@@ -2819,7 +2829,12 @@ function render(){
   hero.hidden=curSkin()!=='dawn'||grid||ui.open!=='day'||!ph||ui.calFull;
   if(!hero.hidden){
     const date=pdate(ui.selDay||t0);
-    hero.querySelector('strong').textContent=date.getDate();
+    const numeral=hero.querySelector('strong');
+    if(numeral.textContent!==String(date.getDate())){
+      numeral.textContent=date.getDate();
+      if(matchMedia('(prefers-reduced-motion:no-preference)').matches)
+        numeral.animate([{opacity:.4,transform:'translateY(-5px)'},{opacity:1,transform:'none'}],210);
+    }
     hero.querySelector('b').textContent=fullWeekday.format(date);
     hero.querySelector('small').textContent=date.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}).replace(/^\d+ /,'').replace(/ г\.$/,'');
   }
