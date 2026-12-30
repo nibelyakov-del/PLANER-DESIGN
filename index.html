@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yG7o8RO9kUs8FS3Hib8FFc0k3+Howy3qHu2PVa+B7xs='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; worker-src 'self'; manifest-src 'self'; connect-src data: blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0d1015"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Планер"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lmV8MiBuxJURGw69RVUdiehKhMdIiFEgNd7DMDLlp2A='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; worker-src 'self'; manifest-src 'self'; connect-src data: blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0d1015"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Планер"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}
 </style>
 <title>Планер · локальная копия</title>
 <style>
@@ -2201,6 +2201,9 @@ body.grid-mode #grid{position:relative;display:block;min-height:0;overflow:hidde
 [data-skin=dawn] .phone .wk.sel{box-shadow:0 2px 12px #c7774833}
 [data-skin=dawn] .horizon-date{text-shadow:0 1px 10px #ffedcce6}
 
+[data-skin=dawn] .tile-h button svg{width:18px;height:18px}
+[data-skin=dawn] .tabbar svg{stroke-width:1.75}
+
 </style>
 <div class="app">
   <header class="top">
@@ -2278,7 +2281,7 @@ const IC={
   undo:'<path d="M3 8a5 5 0 105-5H5M5.5 1L3 3.2 5.5 5.5"/>',
   out:'<path d="M2.5 9.5V12a1 1 0 001 1h9a1 1 0 001-1V9.5M8 2.5v7M5 6.5l3 3 3-3"/>'
 };
-const ic=(n,s=14,w=1.8)=>`<svg viewBox="0 0 16 16" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="${n}">${IC[n]}</svg>`;
+const ic=(n,s=14,w=1.8)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${1.75/1.5}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="${n}"><g transform="scale(1.5)">${IC[n]}</g></svg>`;
 $('.gear').innerHTML=ic('gear',16,1.5);
 $('.home-back').innerHTML=ic('l',20,2);
 
